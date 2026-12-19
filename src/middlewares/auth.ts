@@ -12,7 +12,7 @@ export const authenticate = (req: Request, res: Response, next: NextFunction) =>
 
  const decoded =  jwt.verify(token, process.env.JWT_SECRET as string);
    
-  req.user = decoded;
+  req.user = decoded as { id: string, email: string, phoneNumber: string };
 
   next()
 }
