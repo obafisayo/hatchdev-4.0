@@ -5,8 +5,10 @@ import { sequelize } from "./config/db.js";
 import productRoutes from "./routes/product.js"
 import authRoutes from './routes/auth.js'
 import taskRoutes from './routes/task.js'
+import cors from "cors";
 
 const app = express();
+app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
 
 app.use(express.json())
 
